@@ -13,10 +13,22 @@
     <style>
         /* --- BRAND COLOR VARIABLES --- */
         :root {
-            --bg-base: #FAF9F6;       
-            --accent-primary: #C28E5C; 
-            --accent-secondary: #7B8F6C; 
-            --text-dark: #2B2F2A;      
+            --bg-base: #FAF9F6;
+            --bg-surface: #FFFFFF;
+            --bg-soft: #F3EFE8;
+            --accent-primary: #C28E5C;
+            --accent-secondary: #7B8F6C;
+            --text-dark: #2B2F2A;
+            --border-subtle: rgba(43, 47, 42, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background-color: var(--accent-primary);
+            color: var(--bg-base);
         }
 
         * {
@@ -37,9 +49,18 @@
             color: inherit;
         }
 
+        button {
+            font-family: inherit;
+        }
+
+        /* --- MAIN CATALOG LAYOUT --- */
         .app-container {
             display: flex;
             min-height: 100vh;
+        }
+
+        .app-container.hidden {
+            display: none;
         }
 
         /* --- LEFT SIDEBAR --- */
@@ -58,16 +79,21 @@
         .brand-logo-box {
             width: 100px;
             height: 100px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             border-radius: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--bg-base);
-            font-size: 2.5rem;
-            font-weight: 800;
             margin-bottom: 2rem;
             box-shadow: 0 10px 25px rgba(43, 47, 42, 0.1);
+            padding: 0;
+            overflow: hidden;
+            background: none;
+        }
+
+        .brand-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .brand-title {
@@ -85,6 +111,7 @@
             text-align: center;
             max-width: 250px;
             margin-bottom: 2.5rem;
+            line-height: 1.5;
         }
 
         .social-icons {
@@ -109,6 +136,7 @@
         .social-btn:hover {
             border-color: var(--accent-primary);
             color: var(--accent-primary);
+            transform: translateY(-2px);
         }
 
         .sidebar-nav {
@@ -139,6 +167,7 @@
             width: 65%;
             padding: 4rem 5%;
         }
+
         .sticky-header {
             position: -webkit-sticky;
             position: sticky;
@@ -148,9 +177,9 @@
             padding-top: 1rem;
             margin-top: -1rem;
         }
-        /* Search Instruction Banner */
+
         .search-instruction-banner {
-            background-color: rgba(194, 142, 92, 0.08); /* Soft Terracotta tint */
+            background-color: rgba(194, 142, 92, 0.08);
             border: 1px solid rgba(194, 142, 92, 0.3);
             color: var(--text-dark);
             padding: 0.8rem 1.2rem;
@@ -166,6 +195,7 @@
         .search-instruction-banner i {
             color: var(--accent-primary);
             font-size: 1.2rem;
+            flex-shrink: 0;
         }
 
         .search-instruction-banner strong {
@@ -175,22 +205,28 @@
 
         .search-container {
             position: relative;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .search-input {
             width: 100%;
             padding: 1rem 1rem 1rem 3rem;
             border-radius: 30px;
-            border: 1px solid rgba(43, 47, 42, 0.1);
+            border: 1px solid var(--border-subtle);
             background-color: rgba(43, 47, 42, 0.03);
             font-size: 1rem;
             color: var(--text-dark);
             outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
-        
+
+        .search-input::placeholder {
+            color: rgba(43, 47, 42, 0.48);
+        }
+
         .search-input:focus {
             border-color: var(--accent-primary);
+            background-color: var(--bg-surface);
         }
 
         .search-icon {
@@ -200,6 +236,7 @@
             transform: translateY(-50%);
             color: var(--text-dark);
             opacity: 0.4;
+            pointer-events: none;
         }
 
         .categories {
@@ -207,7 +244,7 @@
             gap: 0.8rem;
             overflow-x: auto;
             padding-bottom: 1rem;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             scrollbar-width: none;
         }
         .categories::-webkit-scrollbar { display: none; }
@@ -217,7 +254,7 @@
             border-radius: 20px;
             font-size: 0.9rem;
             font-weight: 600;
-            border: 1px solid rgba(43, 47, 42, 0.1);
+            border: 1px solid var(--border-subtle);
             cursor: pointer;
             white-space: nowrap;
             background: transparent;
@@ -243,28 +280,28 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: 700;
-            opacity: 0.5;
+            opacity: 0.55;
             margin-bottom: 2rem;
-            border-bottom: 1px solid rgba(43, 47, 42, 0.1);
+            border-bottom: 1px solid var(--border-subtle);
             padding-bottom: 1rem;
         }
 
-        /* Product Grid (Desktop defaults to dynamic sizing) */
+        /* --- PRODUCT GRID & CARDS --- */
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
             margin-bottom: 5rem;
         }
 
         .product-card {
             background-color: var(--bg-base);
-            border: 1px solid rgba(43, 47, 42, 0.1);
+            border: 1px solid var(--border-subtle);
             border-radius: 20px;
             padding: 1rem;
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
         .product-card:hover {
@@ -273,14 +310,19 @@
             border-color: var(--accent-secondary);
         }
 
+        .card-spotlight-trigger {
+            cursor: pointer;
+            display: block;
+        }
+
         .product-image-container {
             width: 100%;
             height: 220px;
             border-radius: 12px;
             overflow: hidden;
             position: relative;
-            background-color: #fff;
-            margin-bottom: 1.5rem;
+            background-color: var(--bg-surface);
+            margin-bottom: 1.1rem;
         }
 
         .product-badge {
@@ -292,67 +334,36 @@
             color: var(--text-dark);
             font-size: 0.7rem;
             font-weight: 700;
-            padding: 0.3rem 0.8rem;
+            padding: 0.3rem 0.75rem;
             border-radius: 12px;
             z-index: 2;
         }
 
-        /* Smooth Scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Custom Brand Text Highlight */
-        ::selection {
-            background-color: var(--accent-primary);
-            color: var(--bg-base);
-        }
-
-        /* Smooth Image Hover Effect */
         .product-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
         }
-        
+
         .product-image-container:hover .product-image {
             transform: scale(1.08);
         }
 
         .product-title {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1.1rem;
             line-height: 1.4;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            transition: color 0.2s ease;
         }
 
-        .product-meta {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            font-size: 1rem;
-            font-weight: 800;
-        }
-
-        .product-price {
-            margin-right: 0.5rem;
-        }
-
-        .merchant-dot {
+        .card-spotlight-trigger:hover .product-title {
             color: var(--accent-primary);
-            font-size: 0.5rem;
-            margin-right: 0.3rem;
-        }
-
-        .merchant-name {
-            font-size: 0.85rem;
-            font-weight: 500;
-            opacity: 0.6;
         }
 
         .buy-button {
@@ -360,11 +371,12 @@
             width: 100%;
             background-color: var(--text-dark);
             color: var(--bg-base);
-            padding: 1rem;
+            padding: 0.9rem 1rem;
             border-radius: 30px;
             text-align: center;
             font-weight: 600;
-            transition: background-color 0.3s;
+            font-size: 0.95rem;
+            transition: background-color 0.25s ease, transform 0.2s ease;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -375,8 +387,19 @@
             background-color: var(--accent-primary);
         }
 
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border: 1px dashed rgba(43, 47, 42, 0.2);
+            border-radius: 20px;
+            color: rgba(43, 47, 42, 0.65);
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
         .footer-section {
-            margin-top: 4rem;
+            margin-top: 3rem;
             padding-top: 2rem;
         }
 
@@ -384,9 +407,10 @@
             font-size: 2rem;
             font-weight: 800;
             margin-bottom: 1.5rem;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            transition: color 0.2s ease;
         }
 
         .footer-title:hover {
@@ -396,16 +420,476 @@
         .affiliate-disclosure {
             font-size: 0.9rem;
             line-height: 1.6;
-            opacity: 0.6;
-            margin-bottom: 3rem;
+            opacity: 0.65;
+            margin-bottom: 2.5rem;
             max-width: 800px;
         }
 
         .copyright {
             font-size: 0.8rem;
-            opacity: 0.4;
+            opacity: 0.45;
             display: flex;
             justify-content: space-between;
+            padding-bottom: 2rem;
+        }
+
+        /* ===================================================== */
+        /* --- SPOTLIGHT VIEW (SINGLE PRODUCT EXPERIENCE) ---    */
+        /* ===================================================== */
+        .spotlight-view {
+            display: none;
+            min-height: 100vh;
+            background-color: var(--bg-base);
+        }
+
+        .spotlight-view.active {
+            display: block;
+        }
+
+        .spotlight-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 249, 246, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .spotlight-topbar-inner {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0.95rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .topbar-brand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 3px 10px rgba(43, 47, 42, 0.12);
+        }
+
+        .dots-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .dots-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: scale(1.04);
+        }
+
+        .spotlight-shell {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 1.8rem 1.5rem 4rem;
+        }
+
+        .back-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            color: rgba(43, 47, 42, 0.7);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1.8rem;
+            padding: 0.35rem 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .back-all-btn:hover {
+            color: var(--accent-primary);
+            transform: translateX(-3px);
+        }
+
+        .spotlight-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 3.2rem;
+            align-items: center;
+            margin-bottom: 2.8rem;
+        }
+
+        .spotlight-image-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 440px;
+            border-radius: 26px;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 45px rgba(43, 47, 42, 0.08);
+            position: relative;
+        }
+
+        .spotlight-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .spotlight-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .spotlight-category-pill {
+            display: inline-block;
+            background-color: rgba(123, 143, 108, 0.12);
+            border: 1px solid rgba(123, 143, 108, 0.45);
+            color: var(--text-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            margin-bottom: 1.1rem;
+        }
+
+        .spotlight-reel-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.55rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .spotlight-reel-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            letter-spacing: 0.4px;
+        }
+
+        .spotlight-reel-num {
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            color: var(--text-dark);
+        }
+
+        .spotlight-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            color: var(--text-dark);
+            margin-bottom: 0.7rem;
+        }
+
+        .spotlight-trust {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: rgba(43, 47, 42, 0.65);
+            margin-bottom: 1.8rem;
+        }
+
+        .spotlight-trust i {
+            color: var(--accent-secondary);
+        }
+
+        .spotlight-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .spotlight-buy-btn {
+            flex: 1;
+            background-color: var(--text-dark);
+            color: var(--bg-base);
+            padding: 1.05rem 1.6rem;
+            border-radius: 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            box-shadow: 0 10px 24px rgba(43, 47, 42, 0.14);
+        }
+
+        .spotlight-buy-btn:hover {
+            background-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(194, 142, 92, 0.3);
+        }
+
+        .spotlight-share-icon-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .spotlight-share-icon-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .spotlight-not-found {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+            background-color: var(--bg-soft);
+            border: 1px solid rgba(194, 142, 92, 0.25);
+            margin-bottom: 2.5rem;
+        }
+
+        .spotlight-not-found h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .spotlight-not-found p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        .spotlight-search-wrap {
+            max-width: 560px;
+            margin: 0 auto 3.2rem;
+        }
+
+        .spotlight-search-wrap .search-input {
+            background-color: var(--bg-surface);
+            border-color: rgba(43, 47, 42, 0.14);
+            box-shadow: 0 6px 20px rgba(43, 47, 42, 0.04);
+        }
+
+        /* ===================================================== */
+        /* --- 3-DOT CONNECT & SHARE MODAL OVERLAY ---           */
+        /* ===================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(43, 47, 42, 0.52);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-base);
+            border: 1px solid rgba(43, 47, 42, 0.12);
+            border-radius: 28px;
+            padding: 1.1rem 1.35rem 1.45rem;
+            box-shadow: 0 25px 60px rgba(43, 47, 42, 0.25);
+            transform: translateY(16px) scale(0.98);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-sheet {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-handle {
+            width: 38px;
+            height: 4px;
+            border-radius: 99px;
+            background-color: rgba(43, 47, 42, 0.18);
+            margin: 0 auto 1.1rem;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .modal-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(194, 142, 92, 0.4);
+        }
+
+        .modal-name {
+            font-size: 1.08rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .modal-sub {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-top: 0.15rem;
+        }
+
+        .modal-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(43, 47, 42, 0.08);
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background-color: rgba(43, 47, 42, 0.16);
+        }
+
+        .modal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .modal-social-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0.95rem;
+            border-radius: 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .modal-social-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        .modal-social-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .modal-social-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .icon-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+        .icon-yt { background: #E62117; }
+        .icon-fb { background: #1877F2; }
+
+        .modal-social-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .modal-social-handle {
+            font-size: 0.78rem;
+            opacity: 0.6;
+            margin-top: 0.1rem;
+        }
+
+        .modal-arrow {
+            font-size: 0.8rem;
+            opacity: 0.45;
+        }
+
+        .modal-share-btn {
+            width: 100%;
+            padding: 0.95rem 1.2rem;
+            border-radius: 16px;
+            border: none;
+            background-color: var(--text-dark);
+            color: var(--bg-base);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .modal-share-btn:hover {
+            background-color: var(--accent-primary);
+        }
+
+        .modal-share-btn.copied {
+            background-color: var(--accent-secondary);
         }
 
         /* --- MOBILE RESPONSIVE (DOUBLE BLOCK) --- */
@@ -417,106 +901,155 @@
                 width: 100%;
                 position: relative;
                 height: auto;
-                padding: 1.5rem 1rem 0.5rem; /* Reduced top padding */
+                padding: 1.5rem 1rem 0.5rem;
                 background: none;
             }
-            
-            /* Compress sidebar elements specifically for mobile */
             .brand-logo-box {
                 margin-bottom: 1rem;
-                width: 80px; 
+                width: 80px;
                 height: 80px;
             }
             .brand-title {
-                font-size: 2rem; 
+                font-size: 2rem;
                 margin-bottom: 0.5rem;
             }
             .brand-tagline {
                 margin-bottom: 1.5rem;
             }
             .social-icons {
-                margin-bottom: 1rem; /* Removed the massive 4rem gap */
+                margin-bottom: 1rem;
             }
             .sidebar-nav {
-                display: none; 
+                display: none;
             }
-
             .main-content {
                 width: 100%;
                 margin-left: 0;
-                padding: 0.5rem 1rem 1.5rem; /* Removed top padding */
+                padding: 0.5rem 1rem 1.5rem;
             }
-            
-            /* Compress search and categories gaps */
             .search-instruction-banner {
                 margin-bottom: 1rem;
-                font-size: 0.75rem; /* Slightly smaller text to save space */
+                font-size: 0.75rem;
                 padding: 0.6rem 1rem;
             }
             .search-container {
                 margin-bottom: 1rem;
             }
-            .categories {
-                margin-bottom: 1.5rem; /* Reduced from 3rem */
+            .search-input {
+                padding: 0.9rem 1rem 0.9rem 2.75rem;
             }
-            
-            /* Ensure the 2-column grid stays perfectly proportioned */
+            .search-input::placeholder {
+                font-size: 0.82rem;
+            }
+            .search-icon {
+                left: 1.05rem;
+                font-size: 0.9rem;
+            }
+            .categories {
+                margin-bottom: 1.5rem;
+            }
             .product-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 0.8rem; 
+                gap: 0.8rem;
+                margin-bottom: 3rem;
             }
-            
             .product-card {
                 padding: 0.6rem;
-                border-radius: 12px;
+                border-radius: 14px;
             }
             .product-image-container {
-                height: 130px;
-                border-radius: 8px;
-                margin-bottom: 0.8rem;
+                height: 135px;
+                border-radius: 9px;
+                margin-bottom: 0.7rem;
             }
             .product-badge {
                 font-size: 0.55rem;
-                padding: 0.2rem 0.4rem;
+                padding: 0.2rem 0.45rem;
                 border-radius: 6px;
             }
             .product-title {
-                font-size: 0.8rem;
-                margin-bottom: 0.5rem;
-            }
-            .product-meta {
-                font-size: 0.8rem;
-                margin-bottom: 0.8rem;
+                font-size: 0.82rem;
+                margin-bottom: 0.75rem;
             }
             .buy-button {
-                padding: 0.6rem;
-                font-size: 0.8rem;
+                padding: 0.6rem 0.4rem;
+                font-size: 0.74rem;
                 border-radius: 20px;
+            }
+            .footer-title {
+                font-size: 1.5rem;
+            }
+
+            /* Spotlight Mobile Adjustments */
+            .spotlight-topbar-inner {
+                padding: 0.8rem 1rem;
+            }
+            .spotlight-shell {
+                padding: 1.1rem 1rem 3rem;
+            }
+            .back-all-btn {
+                margin-bottom: 1rem;
+                font-size: 0.88rem;
+            }
+            .spotlight-hero {
+                grid-template-columns: 1fr;
+                gap: 1.35rem;
+                margin-bottom: 1.6rem;
+            }
+            .spotlight-image-box {
+                max-height: 360px;
+                border-radius: 22px;
+            }
+            .spotlight-category-pill {
+                margin-bottom: 0.7rem;
+                font-size: 0.72rem;
+            }
+            .spotlight-reel-num {
+                font-size: 2.35rem;
+            }
+            .spotlight-title {
+                font-size: 1.45rem;
+                margin-bottom: 0.5rem;
+            }
+            .spotlight-trust {
+                font-size: 0.85rem;
+                margin-bottom: 1.25rem;
+            }
+            .spotlight-actions {
+                max-width: 100%;
+            }
+            .spotlight-buy-btn {
+                padding: 0.95rem 1.2rem;
+                font-size: 0.95rem;
+            }
+            .spotlight-share-icon-btn {
+                width: 50px;
+                height: 50px;
+            }
+            .spotlight-search-wrap {
+                margin-bottom: 2.2rem;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="app-container">
+<!-- ========================================================= -->
+<!-- VIEW 1: MAIN CATALOG (HOME / BIO LINK VIEW)               -->
+<!-- ========================================================= -->
+<div class="app-container" id="catalogView">
 
     <aside class="sidebar">
-        <div class="brand-logo-box" style="padding: 0; overflow: hidden; background: none;">
-    <img src="MR.webp" alt="My Renter Room Profile" style="width: 100%; height: 100%; object-fit: cover;">
-</div>
+        <div class="brand-logo-box">
+            <img src="MR.webp" alt="My Renter Room Profile">
+        </div>
         <h1 class="brand-title">My Renter Room</h1>
         <p class="brand-tagline">My aesthetic rental upgrades I recommend, all in one place.</p>
         
         <div class="social-icons">
-            <a href="https://www.instagram.com/MyRenterRoom" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
-            <a href="https://m.youtube.com/@MyRenterRoom" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="https://www.facebook.com/MyRenterRoom" target="_blank" class="social-btn"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://x.com/MyRenterRoom" target="_blank" class="social-btn">
-                <!-- Hardcoded SVG guarantees the X logo shows even if FontAwesome fails -->
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
-                </svg>
-            </a>
+            <a href="https://www.instagram.com/MyRenterRoom" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://m.youtube.com/@MyRenterRoom" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/MyRenterRoom" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         </div>
 
         <nav class="sidebar-nav">
@@ -527,294 +1060,43 @@
 
     <main class="main-content">
 
-         <!-- NEW SEARCH INSTRUCTION BANNER -->
         <div class="search-instruction-banner">
             <i class="fas fa-search-location"></i> 
-            <span><strong>Pro Tip:</strong> Type the <strong>Reels/Shorts Number</strong> (e.g., "1 Or 2") in the search bar below to find the exact product instantly!</span>
+            <span><strong>Pro Tip:</strong> Type the <strong>Reels/Shorts Number</strong> (e.g., "1" or "2") in the search bar below to find the exact product instantly!</span>
         </div>
         
-        <!-- === STICKY HEADER STARTS HERE === -->
         <div class="sticky-header">
-            
             <div class="search-container">
                 <i class="fas fa-search search-icon"></i>
-                <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by Reel/Shorts number or product name...">
             </div>
 
-            <!-- Categories used for filtering -->
             <div class="categories" id="categoryFilters">
                 <button class="category-pill active" data-filter="all">All</button>
                 <button class="category-pill" data-filter="kitchen utility">Kitchen Utility</button>
                 <button class="category-pill" data-filter="rental friendly">Rental Friendly</button>
                 <button class="category-pill" data-filter="aesthetic upgrade">Aesthetic Upgrade</button>
             </div>
-
         </div>
-        <!-- === STICKY HEADER ENDS HERE === -->
 
         <div id="latest-picks" class="section-header">
             <span>01 / My Latest Picks</span>
+            <span id="catalogCount"></span>
         </div>
 
-        <div class="product-grid" id="productGrid">
-            <!-- NEW PRODUCT START -->
-        <article class="product-card" data-category="Aesthetic Upgrade">
-            <div class="product-image-container">
-                <span class="product-badge">Aesthetic Upgrade</span>
-                
-                <!-- Your Reel Screenshot (Product Name is for Google/SEO) -->
-                <img src="reels 9.webp" alt="Lamp" class="product-image">
-                
-            </div>
-            
-            <!-- Reel Number and Display Title -->
-            <h2 class="product-title">9 - Lamp</h2>
-            
-            <div class="product-meta">
-                <span class="product-price">₹599</span>
-                <i class="fas fa-circle merchant-dot"></i>
-                <span class="merchant-name">Amazon</span>
-            </div>
-            
-            <!-- Your Affiliate Link -->
-            <a href="https://link.amazon/B0dq3Paur" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-        </article>
-        <!-- NEW PRODUCT END -->
-            <!-- NEW PRODUCT START -->
-        <article class="product-card" data-category="Rental Friendly">
-            <div class="product-image-container">
-                <span class="product-badge">Rental Friendly</span>
-                
-                <!-- Your Reel Screenshot (Product Name is for Google/SEO) -->
-                <img src="reels 8.webp" alt="Rubber Kitchen Mats" class="product-image">
-                
-            </div>
-            
-            <!-- Reel Number and Display Title -->
-            <h2 class="product-title">8 - Rubber Kitchen Mats</h2>
-            
-            <div class="product-meta">
-                <span class="product-price">₹594</span>
-                <i class="fas fa-circle merchant-dot"></i>
-                <span class="merchant-name">Amazon</span>
-            </div>
-            
-            <!-- Your Affiliate Link -->
-            <a href="https://link.amazon/B0iOjOe9M" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-        </article>
-        <!-- NEW PRODUCT END -->
-            <!-- NEW PRODUCT START -->
-        <article class="product-card" data-category="Aesthetic Upgrade">
-            <div class="product-image-container">
-                <span class="product-badge">Aesthetic Upgrade</span>
-                
-                <!-- Your Reel Screenshot (Product Name is for Google/SEO) -->
-                <img src="reels 6a.webp" alt="Wall Hooks" class="product-image">
-                
-            </div>
-            
-            <!-- Reel Number and Display Title -->
-            <h2 class="product-title">6a - Wall Hooks</h2>
-            
-            <div class="product-meta">
-                <span class="product-price">₹593</span>
-                <i class="fas fa-circle merchant-dot"></i>
-                <span class="merchant-name">Amazon</span>
-            </div>
-            
-            <!-- Your Affiliate Link -->
-            <a href="https://link.amazon/B00F5C7By" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-        </article>
-        <!-- NEW PRODUCT END -->
-            <!-- NEW PRODUCT START -->
-        <article class="product-card" data-category="Aesthetic Upgrade">
-            <div class="product-image-container">
-                <span class="product-badge">Aesthetic Upgrade</span>
-                
-                <!-- Your Reel Screenshot (Product Name is for Google/SEO) -->
-                <img src="reels 6.webp" alt="Wall Hooks" class="product-image">
-                
-            </div>
-            
-            <!-- Reel Number and Display Title -->
-            <h2 class="product-title">6 - Wall Hooks</h2>
-            
-            <div class="product-meta">
-                <span class="product-price">₹699</span>
-                <i class="fas fa-circle merchant-dot"></i>
-                <span class="merchant-name">Amazon</span>
-            </div>
-            
-            <!-- Your Affiliate Link -->
-            <a href="https://link.amazon/B0dolQ1do" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-        </article>
-        <!-- NEW PRODUCT END -->
-            <!-- NEW PRODUCT START -->
-        <article class="product-card" data-category="Rental Friendly">
-            <div class="product-image-container">
-                <span class="product-badge">Rental Friendly</span>
-                
-                <!-- Your Reel Screenshot (Product Name is for Google/SEO) -->
-                <img src="reels 5.webp" alt="Wardrobe Organizer" class="product-image">
-                
-            </div>
-            
-            <!-- Reel Number and Display Title -->
-            <h2 class="product-title">5 - Wardrobe Organizer</h2>
-            
-            <div class="product-meta">
-                <span class="product-price">₹618</span>
-                <i class="fas fa-circle merchant-dot"></i>
-                <span class="merchant-name">Amazon</span>
-            </div>
-            
-            <!-- Your Affiliate Link -->
-            <a href="https://link.amazon/B0bHoqJfe" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-        </article>
-        <!-- NEW PRODUCT END -->
-            <!-- NEW PRODUCT START -->
-        <article class="product-card" data-category="kitchen utility">
-            <div class="product-image-container">
-                <span class="product-badge">Kitchen Utility</span>
-                
-                <!-- Your Reel Screenshot (Product Name is for Google/SEO) -->
-                <img src="reels 4.webp" alt="Vegetable bag" class="product-image">
-                
-            </div>
-            
-            <!-- Reel Number and Display Title -->
-            <h2 class="product-title">4 - Vegetable bag</h2>
-            
-            <div class="product-meta">
-                <span class="product-price">₹440</span>
-                <i class="fas fa-circle merchant-dot"></i>
-                <span class="merchant-name">Amazon</span>
-            </div>
-            
-            <!-- Your Affiliate Link -->
-            <a href="https://link.amazon/B00mtAZMT" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-        </article>
-        <!-- NEW PRODUCT END -->
-
-            <!-- PRODUCT 3 -->
-            <!-- Ensure data-category matches the filter exactly -->
-            <article class="product-card" data-category="aesthetic upgrade">
-                <div class="product-image-container">
-                    <span class="product-badge">Aesthetic Upgrade</span>
-                    <img src="reels 3.webp" alt="Acrylic Luxurious LED Wall Light" class="product-image">
-                </div>
-                <h2 class="product-title">3 - Acrylic Luxurious Light</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹1,349</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <!-- Paste your actual Amazon affiliate link inside href="" -->
-                <a href="https://link.amazon/B0a59nEX5" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-
-            <!-- PRODUCT 2 -->
-            <article class="product-card" data-category="rental friendly">
-                <div class="product-image-container">
-                    <span class="product-badge">Rental Friendly</span>
-                    <img src="reels 2.webp" alt="Round Sofa Armrest Tray – 10 Inch Bamboo" class="product-image">
-                </div>
-                <h2 class="product-title">2 - Round Sofa Armrest Tray</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹599</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <a href="https://link.amazon/B0aRN0whY" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-            
-            <!-- PRODUCT 2d -->
-            <article class="product-card" data-category="rental friendly">
-                <div class="product-image-container">
-                    <span class="product-badge">Rental Friendly</span>
-                    <img src="reels 2d.webp" alt="Sofa Armrest" class="product-image">
-                </div>
-                <h2 class="product-title">2d - Sofa Armrest Tray</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹899</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <a href="https://link.amazon/B0j2jte7J" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-            
-            <!-- PRODUCT 2c -->
-            <article class="product-card" data-category="rental friendly">
-                <div class="product-image-container">
-                    <span class="product-badge">Rental Friendly</span>
-                    <img src="reels 2c.webp" alt="Bamboo Serving Tray" class="product-image">
-                </div>
-                <h2 class="product-title">2c - Bamboo Serving Tray</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹589</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <a href="https://link.amazon/B0g9FKsXc" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-            
-            <!-- PRODUCT 2b -->
-            <article class="product-card" data-category="rental friendly">
-                <div class="product-image-container">
-                    <span class="product-badge">Rental Friendly</span>
-                    <img src="reels 2b.webp" alt="Sofa Armrest Tray" class="product-image">
-                </div>
-                <h2 class="product-title">2b - Sofa Armrest Tray</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹749</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <a href="https://link.amazon/B0igqqPDg" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-
-            <!-- PRODUCT 2a -->
-            <article class="product-card" data-category="rental friendly">
-                <div class="product-image-container">
-                    <span class="product-badge">Rental Friendly</span>
-                    <img src="reels 2a.webp" alt="Sofa Armrest Tray" class="product-image">
-                </div>
-                <h2 class="product-title">2a - Sofa Armrest Tray</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹649</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <a href="https://link.amazon/B07aAQKHU" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-
-            <!-- PRODUCT 1 -->
-            <article class="product-card" data-category="kitchen utility">
-                <div class="product-image-container">
-                    <span class="product-badge">Kitchen Utility</span>
-                    <img src="reels 1.webp" alt="Rotatable Dry Food Fruit Cereal Storage Box" class="product-image">
-                </div>
-                <h2 class="product-title">1 - Rotatable Storage Box</h2>
-                <div class="product-meta">
-                    <span class="product-price">₹1,499</span>
-                    <i class="fas fa-circle merchant-dot"></i>
-                    <span class="merchant-name">Amazon</span>
-                </div>
-                <a href="https://link.amazon/B07qTGRp4" target="_blank" class="buy-button">Buy On <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i></a>
-            </article>
-
-        </div>
+        <!-- Products are automatically rendered here from the PRODUCTS list below -->
+        <div class="product-grid" id="productGrid"></div>
 
         <div id="follow-along" class="section-header">
             <span>02 / Follow Along</span>
         </div>
         
         <footer class="footer-section">
-            <a href="https://www.instagram.com/MyRenterRoom" target="_blank" class="footer-title">
+            <a href="https://www.instagram.com/MyRenterRoom" target="_blank" rel="noopener" class="footer-title">
                 Follow along on Instagram <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.6em; margin-bottom: 10px;"></i>
             </a>
             <p class="affiliate-disclosure">
-                As an Amazon Associate and affiliate partner, My Renter Room earns from qualifying purchases. Prices shown may change — the final price on the store page applies. We only recommend rental-friendly upgrades we genuinely believe in.
+                As an Amazon Associate and affiliate partner, My Renter Room earns from qualifying purchases. Every recommendation is something we genuinely believe in.
             </p>
             <div class="copyright">
                 <span>© 2026 My Renter Room</span>
@@ -825,49 +1107,510 @@
 
 </div>
 
-<!-- JAVASCRIPT FOR SEARCH AND FILTERING -->
+<!-- ========================================================= -->
+<!-- VIEW 2: SPOTLIGHT VIEW (?reel=... OR CLICKED PRODUCT)     -->
+<!-- ========================================================= -->
+<div class="spotlight-view" id="spotlightView">
+
+    <header class="spotlight-topbar">
+        <div class="spotlight-topbar-inner">
+            <button type="button" class="topbar-brand" id="topbarBrandBtn">
+                <img src="MR.webp" alt="My Renter Room">
+                <span>My Renter Room</span>
+            </button>
+            <button type="button" class="dots-btn" id="openModalBtn" aria-label="Connect and share">
+                <i class="fas fa-ellipsis"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="spotlight-shell">
+        <button type="button" class="back-all-btn" id="backToAllBtn">
+            <i class="fas fa-arrow-left"></i> All products
+        </button>
+
+        <!-- Dynamic Spotlight Product Hero -->
+        <section id="spotlightHeroContainer"></section>
+
+        <!-- Quick Search Directly Under Spotlight -->
+        <div class="spotlight-search-wrap">
+            <div class="search-container" style="margin-bottom: 0;">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="spotlightSearchInput" class="search-input" placeholder="Search by Reel/Shorts number or product name...">
+            </div>
+        </div>
+
+        <!-- More Products Listed Below Spotlight -->
+        <div class="section-header">
+            <span id="spotlightMoreLabel">More Curated Picks</span>
+            <span id="spotlightMoreCount"></span>
+        </div>
+
+        <div class="product-grid" id="spotlightGrid"></div>
+
+        <footer class="footer-section" style="margin-top: 1rem;">
+            <p class="affiliate-disclosure">
+                As an Amazon Associate and affiliate partner, My Renter Room earns from qualifying purchases. Every recommendation is something we genuinely believe in.
+            </p>
+            <div class="copyright">
+                <span>© 2026 My Renter Room</span>
+            </div>
+        </footer>
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- 3-DOT CONNECT & SHARE MODAL                               -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" id="connectModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Connect with My Renter Room">
+        <div class="modal-handle"></div>
+
+        <div class="modal-header">
+            <div class="modal-profile">
+                <img src="MR.webp" alt="My Renter Room" class="modal-avatar">
+                <div>
+                    <div class="modal-name">My Renter Room</div>
+                    <div class="modal-sub">Handpicked rental upgrades · let's connect</div>
+                </div>
+            </div>
+            <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="modal-links">
+            <a href="https://www.instagram.com/MyRenterRoom" target="_blank" rel="noopener" class="modal-social-card">
+                <div class="modal-social-left">
+                    <div class="modal-social-icon icon-ig"><i class="fab fa-instagram"></i></div>
+                    <div>
+                        <div class="modal-social-title">Instagram</div>
+                        <div class="modal-social-handle">@MyRenterRoom</div>
+                    </div>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square modal-arrow"></i>
+            </a>
+
+            <a href="https://m.youtube.com/@MyRenterRoom" target="_blank" rel="noopener" class="modal-social-card">
+                <div class="modal-social-left">
+                    <div class="modal-social-icon icon-yt"><i class="fab fa-youtube"></i></div>
+                    <div>
+                        <div class="modal-social-title">YouTube</div>
+                        <div class="modal-social-handle">@MyRenterRoom</div>
+                    </div>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square modal-arrow"></i>
+            </a>
+
+            <a href="https://www.facebook.com/MyRenterRoom" target="_blank" rel="noopener" class="modal-social-card">
+                <div class="modal-social-left">
+                    <div class="modal-social-icon icon-fb"><i class="fab fa-facebook-f"></i></div>
+                    <div>
+                        <div class="modal-social-title">Facebook</div>
+                        <div class="modal-social-handle">MyRenterRoom</div>
+                    </div>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square modal-arrow"></i>
+            </a>
+        </div>
+
+        <button type="button" class="modal-share-btn" id="sharePageBtn">
+            <i class="fas fa-arrow-up-from-bracket"></i>
+            <span id="shareBtnText">Share this page</span>
+        </button>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- PRODUCT DATA & APP ENGINE                                 -->
+<!-- ========================================================= -->
 <script>
+    /* =======================================================
+       YOUR PRODUCT LIST — ADD NEW PRODUCTS AT THE VERY TOP!
+       Categories: "Kitchen Utility", "Rental Friendly", "Aesthetic Upgrade"
+       ======================================================= */
+    const PRODUCTS = [
+        {
+            reel: "9",
+            category: "Aesthetic Upgrade",
+            image: "reels 9.webp",
+            title: "Lamp",
+            link: "https://link.amazon/B0dq3Paur"
+        },
+        {
+            reel: "8",
+            category: "Rental Friendly",
+            image: "reels 8.webp",
+            title: "Rubber Kitchen Mats",
+            link: "https://link.amazon/B0iOjOe9M"
+        },
+        {
+            reel: "6a",
+            category: "Aesthetic Upgrade",
+            image: "reels 6a.webp",
+            title: "Wall Hooks",
+            link: "https://link.amazon/B00F5C7By"
+        },
+        {
+            reel: "6",
+            category: "Aesthetic Upgrade",
+            image: "reels 6.webp",
+            title: "Wall Hooks",
+            link: "https://link.amazon/B0dolQ1do"
+        },
+        {
+            reel: "5",
+            category: "Rental Friendly",
+            image: "reels 5.webp",
+            title: "Wardrobe Organizer",
+            link: "https://link.amazon/B0bHoqJfe"
+        },
+        {
+            reel: "4",
+            category: "Kitchen Utility",
+            image: "reels 4.webp",
+            title: "Vegetable bag",
+            link: "https://link.amazon/B00mtAZMT"
+        },
+        {
+            reel: "3",
+            category: "Aesthetic Upgrade",
+            image: "reels 3.webp",
+            alt: "Acrylic Luxurious LED Wall Light",
+            title: "Acrylic Luxurious Light",
+            link: "https://link.amazon/B0a59nEX5"
+        },
+        {
+            reel: "2",
+            category: "Rental Friendly",
+            image: "reels 2.webp",
+            alt: "Round Sofa Armrest Tray – 10 Inch Bamboo",
+            title: "Round Sofa Armrest Tray",
+            link: "https://link.amazon/B0aRN0whY"
+        },
+        {
+            reel: "2d",
+            category: "Rental Friendly",
+            image: "reels 2d.webp",
+            alt: "Sofa Armrest",
+            title: "Sofa Armrest Tray",
+            link: "https://link.amazon/B0j2jte7J"
+        },
+        {
+            reel: "2c",
+            category: "Rental Friendly",
+            image: "reels 2c.webp",
+            title: "Bamboo Serving Tray",
+            link: "https://link.amazon/B0g9FKsXc"
+        },
+        {
+            reel: "2b",
+            category: "Rental Friendly",
+            image: "reels 2b.webp",
+            title: "Sofa Armrest Tray",
+            link: "https://link.amazon/B0igqqPDg"
+        },
+        {
+            reel: "2a",
+            category: "Rental Friendly",
+            image: "reels 2a.webp",
+            title: "Sofa Armrest Tray",
+            link: "https://link.amazon/B07aAQKHU"
+        },
+        {
+            reel: "1",
+            category: "Kitchen Utility",
+            image: "reels 1.webp",
+            alt: "Rotatable Dry Food Fruit Cereal Storage Box",
+            title: "Rotatable Storage Box",
+            link: "https://link.amazon/B07qTGRp4"
+        }
+    ];
+
+    /* =======================================================
+       WEBSITE LOGIC — NO NEED TO EDIT BELOW THIS LINE
+       ======================================================= */
     document.addEventListener('DOMContentLoaded', () => {
+        const DEFAULT_TITLE = 'My Renter Room | Kitchen Utility & Aesthetic Upgrades';
+
+        const catalogView = document.getElementById('catalogView');
+        const spotlightView = document.getElementById('spotlightView');
+        const productGrid = document.getElementById('productGrid');
+        const catalogCount = document.getElementById('catalogCount');
         const searchInput = document.getElementById('searchInput');
         const categoryPills = document.querySelectorAll('.category-pill');
-        const products = document.querySelectorAll('.product-card');
 
-        // Function to handle filtering logic
-        function filterProducts() {
-            const searchTerm = searchInput.value.toLowerCase().trim();
-            const activePill = document.querySelector('.category-pill.active');
-            const activeCategory = activePill.getAttribute('data-filter');
+        const spotlightHeroContainer = document.getElementById('spotlightHeroContainer');
+        const spotlightGrid = document.getElementById('spotlightGrid');
+        const spotlightSearchInput = document.getElementById('spotlightSearchInput');
+        const spotlightMoreLabel = document.getElementById('spotlightMoreLabel');
+        const spotlightMoreCount = document.getElementById('spotlightMoreCount');
+        const backToAllBtn = document.getElementById('backToAllBtn');
+        const topbarBrandBtn = document.getElementById('topbarBrandBtn');
 
-            products.forEach(product => {
-                const title = product.querySelector('.product-title').textContent.toLowerCase();
-                const category = product.getAttribute('data-category').toLowerCase();
-                
-                const matchesSearch = title.includes(searchTerm);
-                const matchesCategory = (activeCategory === 'all' || category === activeCategory);
+        const connectModal = document.getElementById('connectModal');
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const sharePageBtn = document.getElementById('sharePageBtn');
+        const shareBtnText = document.getElementById('shareBtnText');
 
-                // Show product only if it matches both search text AND selected category
-                if (matchesSearch && matchesCategory) {
-                    product.style.display = 'flex';
-                } else {
-                    product.style.display = 'none';
-                }
-            });
+        let activeCategory = 'all';
+        let currentSpotlightReel = null;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        // Listen for Search typing
-        searchInput.addEventListener('input', filterProducts);
+        function createCardHTML(p) {
+            const safeReel = escapeHtml(p.reel);
+            const safeCat = escapeHtml(p.category);
+            const safeImg = escapeHtml(p.image);
+            const safeAlt = escapeHtml(p.alt || p.title);
+            const safeTitle = escapeHtml(p.title);
+            const safeLink = escapeHtml(p.link);
 
-        // Listen for Category clicks
+            return `
+                <article class="product-card" data-reel="${safeReel}">
+                    <div class="card-spotlight-trigger" data-open-reel="${safeReel}" role="button" tabindex="0">
+                        <div class="product-image-container">
+                            <span class="product-badge">${safeCat}</span>
+                            <img src="${safeImg}" alt="${safeAlt}" class="product-image" loading="lazy">
+                        </div>
+                        <h2 class="product-title">${safeReel} - ${safeTitle}</h2>
+                    </div>
+                    <a href="${safeLink}" target="_blank" rel="noopener sponsored" class="buy-button">
+                        Buy On Amazon <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8em;"></i>
+                    </a>
+                </article>
+            `;
+        }
+
+        function renderCatalog() {
+            const term = searchInput.value.toLowerCase().trim();
+            const filtered = PRODUCTS.filter(p => {
+                const haystack = `${p.reel} - ${p.title} ${p.alt || ''} ${p.category}`.toLowerCase();
+                const matchesSearch = !term || haystack.includes(term);
+                const matchesCat = activeCategory === 'all' || p.category.toLowerCase() === activeCategory;
+                return matchesSearch && matchesCat;
+            });
+
+            catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`;
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `<div class="empty-state">No products match "${escapeHtml(searchInput.value)}". Try searching by Reel/Shorts number (e.g., 1, 2a, 9).</div>`;
+                return;
+            }
+
+            productGrid.innerHTML = filtered.map(createCardHTML).join('');
+        }
+
+        function renderSpotlightGrid() {
+            const term = spotlightSearchInput.value.toLowerCase().trim();
+            const list = PRODUCTS.filter(p => {
+                if (!term && currentSpotlightReel && p.reel.toLowerCase() === currentSpotlightReel.toLowerCase()) {
+                    return false;
+                }
+                if (!term) return true;
+                const haystack = `${p.reel} - ${p.title} ${p.alt || ''} ${p.category}`.toLowerCase();
+                return haystack.includes(term);
+            });
+
+            spotlightMoreLabel.textContent = term ? 'Search Results' : 'More Curated Picks';
+            spotlightMoreCount.textContent = `${list.length} ${list.length === 1 ? 'product' : 'products'}`;
+
+            if (list.length === 0) {
+                spotlightGrid.innerHTML = `<div class="empty-state">No products found for "${escapeHtml(spotlightSearchInput.value)}".</div>`;
+                return;
+            }
+
+            spotlightGrid.innerHTML = list.map(createCardHTML).join('');
+        }
+
+        function showSpotlight(reelCode, pushToHistory = true) {
+            const normalized = String(reelCode || '').trim().toLowerCase();
+            const product = PRODUCTS.find(p => p.reel.toLowerCase() === normalized);
+
+            currentSpotlightReel = product ? product.reel : null;
+            spotlightSearchInput.value = '';
+
+            if (product) {
+                document.title = `Reel ${product.reel} — ${product.title} | My Renter Room`;
+                spotlightHeroContainer.innerHTML = `
+                    <div class="spotlight-hero">
+                        <div class="spotlight-image-box">
+                            <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt || product.title)}">
+                        </div>
+                        <div class="spotlight-details">
+                            <span class="spotlight-category-pill">${escapeHtml(product.category)}</span>
+                            <div class="spotlight-reel-row">
+                                <span class="spotlight-reel-label">Reel</span>
+                                <span class="spotlight-reel-num">${escapeHtml(product.reel)}</span>
+                            </div>
+                            <h1 class="spotlight-title">${escapeHtml(product.title)}</h1>
+                            <div class="spotlight-trust">
+                                <i class="fas fa-circle-check"></i>
+                                <span>Curated by My Renter Room</span>
+                            </div>
+                            <div class="spotlight-actions">
+                                <a href="${escapeHtml(product.link)}" target="_blank" rel="noopener sponsored" class="spotlight-buy-btn">
+                                    Buy On Amazon <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.85em;"></i>
+                                </a>
+                                <button type="button" class="spotlight-share-icon-btn" id="heroShareBtn" aria-label="Share this product">
+                                    <i class="fas fa-arrow-up-from-bracket"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const heroShareBtn = document.getElementById('heroShareBtn');
+                if (heroShareBtn) {
+                    heroShareBtn.addEventListener('click', openModal);
+                }
+            } else {
+                document.title = DEFAULT_TITLE;
+                spotlightHeroContainer.innerHTML = `
+                    <div class="spotlight-not-found">
+                        <h2>Reel #${escapeHtml(reelCode)} not found</h2>
+                        <p>Check the Reel/Shorts number or browse all curated picks below.</p>
+                    </div>
+                `;
+            }
+
+            catalogView.classList.add('hidden');
+            spotlightView.classList.add('active');
+            renderSpotlightGrid();
+
+            if (pushToHistory) {
+                const newUrl = `${window.location.pathname}?reel=${encodeURIComponent(reelCode)}`;
+                window.history.pushState({ reel: reelCode }, '', newUrl);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function showCatalog(pushToHistory = true) {
+            currentSpotlightReel = null;
+            document.title = DEFAULT_TITLE;
+            spotlightView.classList.remove('active');
+            catalogView.classList.remove('hidden');
+            renderCatalog();
+
+            if (pushToHistory && window.location.search.includes('reel=')) {
+                window.history.pushState({}, '', window.location.pathname);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function handleGridClick(e) {
+            const trigger = e.target.closest('.card-spotlight-trigger');
+            if (!trigger) return;
+            const reel = trigger.getAttribute('data-open-reel');
+            if (reel) {
+                showSpotlight(reel, true);
+            }
+        }
+
+        function handleGridKeydown(e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const trigger = e.target.closest('.card-spotlight-trigger');
+            if (!trigger) return;
+            e.preventDefault();
+            const reel = trigger.getAttribute('data-open-reel');
+            if (reel) {
+                showSpotlight(reel, true);
+            }
+        }
+
+        productGrid.addEventListener('click', handleGridClick);
+        productGrid.addEventListener('keydown', handleGridKeydown);
+        spotlightGrid.addEventListener('click', handleGridClick);
+        spotlightGrid.addEventListener('keydown', handleGridKeydown);
+
+        searchInput.addEventListener('input', renderCatalog);
+
         categoryPills.forEach(pill => {
             pill.addEventListener('click', () => {
-                // Remove active class from all pills, add to the clicked one
                 categoryPills.forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
-                
-                // Run the filter check again
-                filterProducts();
+                activeCategory = pill.getAttribute('data-filter').toLowerCase();
+                renderCatalog();
             });
         });
+
+        spotlightSearchInput.addEventListener('input', renderSpotlightGrid);
+        backToAllBtn.addEventListener('click', () => showCatalog(true));
+        topbarBrandBtn.addEventListener('click', () => showCatalog(true));
+
+        function openModal() {
+            connectModal.classList.add('open');
+            connectModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            connectModal.classList.remove('open');
+            connectModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        connectModal.addEventListener('click', (e) => {
+            if (e.target === connectModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && connectModal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+
+        sharePageBtn.addEventListener('click', async () => {
+            const shareUrl = window.location.href;
+            const shareTitle = document.title;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: shareTitle, url: shareUrl });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                shareBtnText.textContent = 'Link copied!';
+                sharePageBtn.classList.add('copied');
+                setTimeout(() => {
+                    shareBtnText.textContent = 'Share this page';
+                    sharePageBtn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                prompt('Copy this link:', shareUrl);
+            }
+        });
+
+        function syncFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const reelParam = params.get('reel');
+            if (reelParam && reelParam.trim() !== '') {
+                showSpotlight(reelParam.trim(), false);
+            } else {
+                showCatalog(false);
+            }
+        }
+
+        window.addEventListener('popstate', syncFromURL);
+
+        syncFromURL();
     });
 </script>
 
