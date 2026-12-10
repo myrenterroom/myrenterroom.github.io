@@ -57,10 +57,19 @@
         .app-container {
             display: flex;
             min-height: 100vh;
+            position: relative;
         }
 
         .app-container.hidden {
             display: none;
+        }
+
+        /* 3-Dot Share Button on Main Page */
+        .catalog-dots-btn {
+            position: absolute;
+            top: 1.15rem;
+            right: 5%;
+            z-index: 105;
         }
 
         /* --- LEFT SIDEBAR --- */
@@ -165,7 +174,7 @@
         .main-content {
             margin-left: 35%;
             width: 65%;
-            padding: 4rem 5%;
+            padding: 4.5rem 5% 4rem;
         }
 
         .sticky-header {
@@ -499,6 +508,7 @@
             cursor: pointer;
             font-size: 1.05rem;
             transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(43, 47, 42, 0.05);
         }
 
         .dots-btn:hover {
@@ -899,6 +909,12 @@
             .app-container {
                 flex-direction: column;
             }
+            .catalog-dots-btn {
+                top: 1rem;
+                right: 1rem;
+                width: 38px;
+                height: 38px;
+            }
             .sidebar {
                 width: 100%;
                 position: relative;
@@ -1042,6 +1058,11 @@
 <!-- ========================================================= -->
 <div class="app-container" id="catalogView">
 
+    <!-- 3-Dot Connect & Share Button (Top Right) -->
+    <button type="button" class="dots-btn catalog-dots-btn open-modal-trigger" aria-label="Connect and share">
+        <i class="fas fa-ellipsis"></i>
+    </button>
+
     <aside class="sidebar">
         <div class="brand-logo-box">
             <img src="MR.webp" alt="My Renter Room Profile">
@@ -1121,7 +1142,7 @@
                 <img src="MR.webp" alt="My Renter Room">
                 <span>My Renter Room</span>
             </button>
-            <button type="button" class="dots-btn" id="openModalBtn" aria-label="Connect and share">
+            <button type="button" class="dots-btn open-modal-trigger" aria-label="Connect and share">
                 <i class="fas fa-ellipsis"></i>
             </button>
         </div>
@@ -1353,7 +1374,7 @@
         const topbarBrandBtn = document.getElementById('topbarBrandBtn');
 
         const connectModal = document.getElementById('connectModal');
-        const openModalBtn = document.getElementById('openModalBtn');
+        const openModalTriggers = document.querySelectorAll('.open-modal-trigger');
         const closeModalBtn = document.getElementById('closeModalBtn');
         const sharePageBtn = document.getElementById('sharePageBtn');
         const shareBtnText = document.getElementById('shareBtnText');
@@ -1564,7 +1585,7 @@
             document.body.style.overflow = '';
         }
 
-        openModalBtn.addEventListener('click', openModal);
+        openModalTriggers.forEach(btn => btn.addEventListener('click', openModal));
         closeModalBtn.addEventListener('click', closeModal);
         connectModal.addEventListener('click', (e) => {
             if (e.target === connectModal) closeModal();
