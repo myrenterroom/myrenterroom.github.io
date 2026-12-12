@@ -782,6 +782,326 @@
         }
 
         /* ===================================================== */
+        /* --- PRIVATE LINK BUILDER VIEW (?mrrpanel=2026) ---    */
+        /* ===================================================== */
+        .builder-view {
+            display: none;
+            min-height: 100vh;
+            background-color: var(--bg-base);
+        }
+
+        .builder-view.active {
+            display: block;
+        }
+
+        .builder-shell {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 1.8rem 1.5rem 4rem;
+        }
+
+        .builder-exit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .builder-exit-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .builder-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 30px rgba(43, 47, 42, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .builder-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .builder-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .builder-count-badge {
+            background-color: rgba(194, 142, 92, 0.14);
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .builder-field-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.6;
+            margin-bottom: 0.45rem;
+        }
+
+        .builder-title-input {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-base);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+            margin-bottom: 1.1rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .builder-title-input:focus {
+            border-color: var(--accent-primary);
+            background-color: var(--bg-surface);
+        }
+
+        .builder-chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+            min-height: 32px;
+            align-items: center;
+        }
+
+        .builder-empty-hint {
+            font-size: 0.85rem;
+            opacity: 0.55;
+        }
+
+        .builder-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: var(--bg-soft);
+            border: 1px solid rgba(194, 142, 92, 0.35);
+            color: var(--text-dark);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.35rem 0.65rem;
+            border-radius: 99px;
+        }
+
+        .builder-chip-order {
+            background-color: var(--accent-primary);
+            color: var(--bg-base);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .builder-chip-remove {
+            background: none;
+            border: none;
+            color: rgba(43, 47, 42, 0.55);
+            cursor: pointer;
+            font-size: 0.85rem;
+            line-height: 1;
+            padding: 0 0.1rem;
+        }
+
+        .builder-chip-remove:hover {
+            color: var(--text-dark);
+        }
+
+        .builder-url-box {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            word-break: break-all;
+            margin-bottom: 1rem;
+            line-height: 1.45;
+        }
+
+        .builder-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .builder-btn-primary {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.9rem 1.25rem;
+            border-radius: 14px;
+            border: none;
+            background-color: var(--text-dark);
+            color: var(--bg-base);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .builder-btn-primary:hover:not(:disabled) {
+            background-color: var(--accent-primary);
+        }
+
+        .builder-btn-primary.copied {
+            background-color: var(--accent-secondary);
+        }
+
+        .builder-btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .builder-btn-secondary {
+            padding: 0.9rem 1.2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all 0.2s ease;
+        }
+
+        .builder-btn-secondary:hover:not(:disabled) {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .builder-btn-secondary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .builder-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .builder-item {
+            position: relative;
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            user-select: none;
+        }
+
+        .builder-item:hover {
+            border-color: rgba(194, 142, 92, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .builder-item.selected {
+            border-color: var(--accent-primary);
+            background-color: rgba(194, 142, 92, 0.08);
+            box-shadow: 0 8px 20px rgba(194, 142, 92, 0.14);
+        }
+
+        .builder-item-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background-color: var(--bg-soft);
+        }
+
+        .builder-item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .builder-item-reel {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .builder-item-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-dark);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .builder-item-cat {
+            font-size: 0.7rem;
+            opacity: 0.55;
+            margin-top: 0.15rem;
+        }
+
+        .builder-check-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(43, 47, 42, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--bg-base);
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .builder-item.selected .builder-check-badge {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        /* ===================================================== */
         /* --- 3-DOT CONNECT & SHARE MODAL OVERLAY ---           */
         /* ===================================================== */
         .modal-backdrop {
@@ -1140,6 +1460,22 @@
             .spotlight-search-wrap {
                 margin-bottom: 2.2rem;
             }
+
+            /* Builder Mobile Adjustments */
+            .builder-shell {
+                padding: 1.1rem 1rem 3rem;
+            }
+            .builder-panel {
+                padding: 1.1rem;
+                border-radius: 18px;
+            }
+            .builder-title {
+                font-size: 1.2rem;
+            }
+            .builder-picker-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -1272,6 +1608,71 @@
                 <span>© 2026 My Renter Room</span>
             </div>
         </footer>
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- VIEW 3: PRIVATE LINK BUILDER (?mrrpanel=2026)             -->
+<!-- ========================================================= -->
+<div class="builder-view" id="builderView">
+
+    <header class="spotlight-topbar">
+        <div class="spotlight-topbar-inner">
+            <button type="button" class="topbar-brand" id="builderBrandBtn">
+                <img src="MR.webp" alt="My Renter Room">
+                <span>Link Builder</span>
+            </button>
+            <button type="button" class="builder-exit-btn" id="builderExitBtn">
+                <i class="fas fa-store"></i> View Store
+            </button>
+        </div>
+    </header>
+
+    <div class="builder-shell">
+        <div class="builder-panel">
+            <div class="builder-heading-row">
+                <h1 class="builder-title">Collection &amp; Spotlight Link Builder</h1>
+                <span class="builder-count-badge" id="builderCountBadge">0 selected</span>
+            </div>
+
+            <label for="builderTitleInput" class="builder-field-label">Collection Heading (Optional — used when 2+ items selected)</label>
+            <input type="text" id="builderTitleInput" class="builder-title-input" placeholder="e.g., Kitchen &amp; Pantry Must Haves">
+
+            <label class="builder-field-label">Selected Order (Tap products below to add/remove)</label>
+            <div class="builder-chips-wrap" id="builderChipsWrap">
+                <span class="builder-empty-hint">No products selected yet. Tap any product below.</span>
+            </div>
+
+            <label class="builder-field-label">Generated Shareable Link</label>
+            <div class="builder-url-box" id="builderUrlOutput">Select 1 product for a Spotlight link, or 2+ products for a Collection link...</div>
+
+            <div class="builder-actions">
+                <button type="button" class="builder-btn-primary" id="builderCopyBtn" disabled>
+                    <i class="fas fa-copy"></i> <span id="builderCopyText">Copy Link</span>
+                </button>
+                <button type="button" class="builder-btn-secondary" id="builderPreviewBtn" disabled>
+                    <i class="fas fa-arrow-up-right-from-square"></i> Preview
+                </button>
+                <button type="button" class="builder-btn-secondary" id="builderClearBtn" disabled>
+                    <i class="fas fa-rotate-left"></i> Clear
+                </button>
+            </div>
+        </div>
+
+        <div class="search-container" style="margin-bottom: 1rem;">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="builderSearchInput" class="search-input" placeholder="Filter products by Reel number or name...">
+        </div>
+
+        <div class="categories" id="builderCategoryFilters" style="margin-bottom: 1.5rem;">
+            <button class="category-pill builder-cat-pill active" data-filter="all">All</button>
+            <button class="category-pill builder-cat-pill" data-filter="kitchen utility">Kitchen Utility</button>
+            <button class="category-pill builder-cat-pill" data-filter="rental friendly">Rental Friendly</button>
+            <button class="category-pill builder-cat-pill" data-filter="aesthetic upgrade">Aesthetic Upgrade</button>
+        </div>
+
+        <div class="builder-picker-grid" id="builderPickerGrid"></div>
     </div>
 
 </div>
@@ -1456,13 +1857,18 @@
        ======================================================= */
     document.addEventListener('DOMContentLoaded', () => {
         const DEFAULT_TITLE = 'My Renter Room | Kitchen Utility & Aesthetic Upgrades';
+        const SITE_FALLBACK_URL = 'https://myrenterroom.github.io/';
+        const BUILDER_KEY = 'mrrpanel';
+        const BUILDER_SECRET = '2026';
 
         const catalogView = document.getElementById('catalogView');
         const spotlightView = document.getElementById('spotlightView');
+        const builderView = document.getElementById('builderView');
+
         const productGrid = document.getElementById('productGrid');
         const catalogCount = document.getElementById('catalogCount');
         const searchInput = document.getElementById('searchInput');
-        const categoryPills = document.querySelectorAll('.category-pill');
+        const categoryPills = document.querySelectorAll('#categoryFilters .category-pill');
 
         const spotlightHeroContainer = document.getElementById('spotlightHeroContainer');
         const spotlightGrid = document.getElementById('spotlightGrid');
@@ -1472,6 +1878,22 @@
         const backToAllBtn = document.getElementById('backToAllBtn');
         const topbarBrandBtn = document.getElementById('topbarBrandBtn');
 
+        // Builder Elements
+        const builderBrandBtn = document.getElementById('builderBrandBtn');
+        const builderExitBtn = document.getElementById('builderExitBtn');
+        const builderCountBadge = document.getElementById('builderCountBadge');
+        const builderTitleInput = document.getElementById('builderTitleInput');
+        const builderChipsWrap = document.getElementById('builderChipsWrap');
+        const builderUrlOutput = document.getElementById('builderUrlOutput');
+        const builderCopyBtn = document.getElementById('builderCopyBtn');
+        const builderCopyText = document.getElementById('builderCopyText');
+        const builderPreviewBtn = document.getElementById('builderPreviewBtn');
+        const builderClearBtn = document.getElementById('builderClearBtn');
+        const builderSearchInput = document.getElementById('builderSearchInput');
+        const builderCatPills = document.querySelectorAll('.builder-cat-pill');
+        const builderPickerGrid = document.getElementById('builderPickerGrid');
+
+        // Modal Elements
         const connectModal = document.getElementById('connectModal');
         const openModalTriggers = document.querySelectorAll('.open-modal-trigger');
         const closeModalBtn = document.getElementById('closeModalBtn');
@@ -1480,6 +1902,8 @@
 
         let activeCategory = 'all';
         let excludedReels = new Set();
+        let selectedBuilderReels = [];
+        let builderActiveCategory = 'all';
 
         function escapeHtml(str) {
             return String(str || '')
@@ -1603,6 +2027,7 @@
             }
 
             catalogView.classList.add('hidden');
+            builderView.classList.remove('active');
             spotlightView.classList.add('active');
             renderSpotlightGrid();
 
@@ -1614,7 +2039,7 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
-        // Multi-Product Collection View (?reel=2,2a,2b,2c,2d or &title=...)
+        // Multi-Product Collection View (?reel=2,2a,2b,2c,2d&title=...)
         function showCollection(reelCodes, customTitle = '', pushToHistory = false) {
             const seen = new Set();
             const matchedProducts = [];
@@ -1665,6 +2090,7 @@
             }
 
             catalogView.classList.add('hidden');
+            builderView.classList.remove('active');
             spotlightView.classList.add('active');
             renderSpotlightGrid();
 
@@ -1684,6 +2110,7 @@
             excludedReels = new Set();
             document.title = DEFAULT_TITLE;
             spotlightView.classList.remove('active');
+            builderView.classList.remove('active');
             catalogView.classList.remove('hidden');
             renderCatalog();
 
@@ -1694,6 +2121,181 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
+        /* --- PRIVATE LINK BUILDER LOGIC --- */
+        function getBaseSiteUrl() {
+            if (window.location.protocol === 'file:') {
+                return SITE_FALLBACK_URL;
+            }
+            return `${window.location.origin}${window.location.pathname}`;
+        }
+
+        function buildShareableUrl() {
+            if (selectedBuilderReels.length === 0) return '';
+            const base = getBaseSiteUrl();
+            const reelsParam = selectedBuilderReels.map(r => encodeURIComponent(r)).join(',');
+            const customTitle = builderTitleInput.value.trim();
+
+            let query = `reel=${reelsParam}`;
+            if (selectedBuilderReels.length > 1 && customTitle) {
+                const titleParams = new URLSearchParams();
+                titleParams.set('title', customTitle);
+                query += `&${titleParams.toString()}`;
+            }
+            return `${base}?${query}`;
+        }
+
+        function updateBuilderSummary() {
+            const count = selectedBuilderReels.length;
+            builderCountBadge.textContent = `${count} selected`;
+
+            if (count === 0) {
+                builderChipsWrap.innerHTML = `<span class="builder-empty-hint">No products selected yet. Tap any product below.</span>`;
+                builderUrlOutput.textContent = 'Select 1 product for a Spotlight link, or 2+ products for a Collection link...';
+                builderCopyBtn.disabled = true;
+                builderPreviewBtn.disabled = true;
+                builderClearBtn.disabled = true;
+                return;
+            }
+
+            builderChipsWrap.innerHTML = selectedBuilderReels.map((reel, idx) => {
+                const prod = PRODUCTS.find(p => p.reel === reel);
+                const label = prod ? `${prod.reel} - ${prod.title}` : reel;
+                return `
+                    <span class="builder-chip">
+                        <span class="builder-chip-order">${idx + 1}</span>
+                        <span>${escapeHtml(label)}</span>
+                        <button type="button" class="builder-chip-remove" data-remove-reel="${escapeHtml(reel)}" aria-label="Remove">×</button>
+                    </span>
+                `;
+            }).join('');
+
+            builderUrlOutput.textContent = buildShareableUrl();
+            builderCopyBtn.disabled = false;
+            builderPreviewBtn.disabled = false;
+            builderClearBtn.disabled = false;
+        }
+
+        function renderBuilderPicker() {
+            const term = builderSearchInput.value.toLowerCase().trim();
+            const list = PRODUCTS.filter(p => {
+                const haystack = `${p.reel} - ${p.title} ${p.alt || ''} ${p.category}`.toLowerCase();
+                const matchesSearch = !term || haystack.includes(term);
+                const matchesCat = builderActiveCategory === 'all' || p.category.toLowerCase() === builderActiveCategory;
+                return matchesSearch && matchesCat;
+            });
+
+            if (list.length === 0) {
+                builderPickerGrid.innerHTML = `<div class="empty-state">No products match "${escapeHtml(builderSearchInput.value)}".</div>`;
+                return;
+            }
+
+            builderPickerGrid.innerHTML = list.map(p => {
+                const selIndex = selectedBuilderReels.indexOf(p.reel);
+                const isSelected = selIndex !== -1;
+                return `
+                    <button type="button" class="builder-item ${isSelected ? 'selected' : ''}" data-pick-reel="${escapeHtml(p.reel)}">
+                        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || p.title)}" class="builder-item-img" loading="lazy">
+                        <div class="builder-item-info">
+                            <div class="builder-item-reel">Reel ${escapeHtml(p.reel)}</div>
+                            <div class="builder-item-title">${escapeHtml(p.title)}</div>
+                            <div class="builder-item-cat">${escapeHtml(p.category)}</div>
+                        </div>
+                        <span class="builder-check-badge">${isSelected ? selIndex + 1 : ''}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function showBuilder() {
+            document.title = 'Link Builder | My Renter Room';
+            catalogView.classList.add('hidden');
+            spotlightView.classList.remove('active');
+            builderView.classList.add('active');
+            updateBuilderSummary();
+            renderBuilderPicker();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        builderPickerGrid.addEventListener('click', (e) => {
+            const item = e.target.closest('.builder-item');
+            if (!item) return;
+            const reel = item.getAttribute('data-pick-reel');
+            if (!reel) return;
+
+            const idx = selectedBuilderReels.indexOf(reel);
+            if (idx === -1) {
+                selectedBuilderReels.push(reel);
+            } else {
+                selectedBuilderReels.splice(idx, 1);
+            }
+            updateBuilderSummary();
+            renderBuilderPicker();
+        });
+
+        builderChipsWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('.builder-chip-remove');
+            if (!btn) return;
+            const reel = btn.getAttribute('data-remove-reel');
+            selectedBuilderReels = selectedBuilderReels.filter(r => r !== reel);
+            updateBuilderSummary();
+            renderBuilderPicker();
+        });
+
+        builderTitleInput.addEventListener('input', updateBuilderSummary);
+        builderSearchInput.addEventListener('input', renderBuilderPicker);
+
+        builderCatPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                builderCatPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                builderActiveCategory = pill.getAttribute('data-filter').toLowerCase();
+                renderBuilderPicker();
+            });
+        });
+
+        builderCopyBtn.addEventListener('click', async () => {
+            const url = buildShareableUrl();
+            if (!url) return;
+            try {
+                await navigator.clipboard.writeText(url);
+                builderCopyText.textContent = 'Copied!';
+                builderCopyBtn.classList.add('copied');
+                setTimeout(() => {
+                    builderCopyText.textContent = 'Copy Link';
+                    builderCopyBtn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                prompt('Copy this link:', url);
+            }
+        });
+
+        builderPreviewBtn.addEventListener('click', () => {
+            const url = buildShareableUrl();
+            if (!url) return;
+            if (window.location.protocol === 'file:') {
+                const reelsCopy = [...selectedBuilderReels];
+                const titleCopy = builderTitleInput.value.trim();
+                if (reelsCopy.length === 1) {
+                    showSpotlight(reelsCopy[0], false);
+                } else {
+                    showCollection(reelsCopy, titleCopy, false);
+                }
+            } else {
+                window.open(url, '_blank', 'noopener');
+            }
+        });
+
+        builderClearBtn.addEventListener('click', () => {
+            selectedBuilderReels = [];
+            builderTitleInput.value = '';
+            updateBuilderSummary();
+            renderBuilderPicker();
+        });
+
+        builderExitBtn.addEventListener('click', () => showCatalog(true));
+        builderBrandBtn.addEventListener('click', () => showCatalog(true));
+
+        /* --- CATALOG & SPOTLIGHT EVENT LISTENERS --- */
         function handleGridClick(e) {
             if (e.target.closest('.dynamic-share-trigger')) {
                 openModal();
@@ -1791,6 +2393,12 @@
 
         function syncFromURL() {
             const params = new URLSearchParams(window.location.search);
+
+            if (params.get(BUILDER_KEY) === BUILDER_SECRET) {
+                showBuilder();
+                return;
+            }
+
             const rawParam = params.get('reel') || params.get('reels') || params.get('collection');
             const customTitle = params.get('title') || '';
 
