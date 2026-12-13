@@ -259,6 +259,8 @@
         .categories::-webkit-scrollbar { display: none; }
 
         .category-pill {
+            position: relative;
+            overflow: hidden;
             padding: 0.6rem 1.2rem;
             border-radius: 20px;
             font-size: 0.9rem;
@@ -268,7 +270,7 @@
             white-space: nowrap;
             background: transparent;
             color: var(--text-dark);
-            transition: all 0.2s;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
         .category-pill.active {
@@ -279,6 +281,82 @@
 
         .category-pill:hover:not(.active) {
             border-color: var(--accent-secondary);
+        }
+
+        /* --- CATEGORY CLICK MICRO-ANIMATIONS (GPU-ONLY) --- */
+        .category-pill.pill-pop {
+            animation: pillPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+        }
+
+        .category-pill.pill-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 85%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 20%, rgba(194, 142, 92, 0.48) 50%, transparent 80%);
+            animation: pillSheen 0.58s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes pillPop {
+            0% { transform: scale(1); }
+            38% { transform: scale(0.94); }
+            72% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pillSheen {
+            from { left: -130%; }
+            to { left: 150%; }
+        }
+
+        .pill-fx-layer {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .pill-fx-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            border: 1.5px solid var(--accent-primary);
+            opacity: 0;
+            animation: pillRingOut 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes pillRingOut {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.13, 1.36); opacity: 0; }
+        }
+
+        .pill-fx-particle {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: pillFloatOut 0.66s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes pillFloatOut {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            28% {
+                opacity: 1;
+                transform: translate(var(--mx), var(--my)) scale(1.08) rotate(var(--mrot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(0.78) rotate(var(--rot));
+            }
         }
 
         .section-header {
@@ -1292,6 +1370,15 @@
             background-color: var(--accent-secondary);
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .category-pill.pill-pop,
+            .category-pill.pill-sheen::after,
+            .pill-fx-ring,
+            .pill-fx-particle {
+                animation: none !important;
+            }
+        }
+
         /* --- MOBILE RESPONSIVE (DOUBLE BLOCK) --- */
         @media (max-width: 900px) {
             .app-container {
@@ -1526,8 +1613,8 @@
             <div class="categories" id="categoryFilters">
                 <button class="category-pill active" data-filter="all">All</button>
                 <button class="category-pill" data-filter="kitchen utility">Kitchen Utility</button>
-                <button class="category-pill" data-filter="rental friendly">Rental Friendly</button>
                 <button class="category-pill" data-filter="aesthetic upgrade">Aesthetic Upgrade</button>
+                <button class="category-pill" data-filter="rental friendly">Rental Friendly</button>
             </div>
         </div>
 
@@ -1668,8 +1755,8 @@
         <div class="categories" id="builderCategoryFilters" style="margin-bottom: 1.5rem;">
             <button class="category-pill builder-cat-pill active" data-filter="all">All</button>
             <button class="category-pill builder-cat-pill" data-filter="kitchen utility">Kitchen Utility</button>
-            <button class="category-pill builder-cat-pill" data-filter="rental friendly">Rental Friendly</button>
             <button class="category-pill builder-cat-pill" data-filter="aesthetic upgrade">Aesthetic Upgrade</button>
+            <button class="category-pill builder-cat-pill" data-filter="rental friendly">Rental Friendly</button>
         </div>
 
         <div class="builder-picker-grid" id="builderPickerGrid"></div>
@@ -1745,7 +1832,7 @@
 <script>
     /* =======================================================
        YOUR PRODUCT LIST — ADD NEW PRODUCTS AT THE VERY TOP!
-       Categories: "Kitchen Utility", "Rental Friendly", "Aesthetic Upgrade"
+       Categories: "Kitchen Utility", "Aesthetic Upgrade", "Rental Friendly"
        ======================================================= */
     const PRODUCTS = [
         {
@@ -1926,6 +2013,82 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        /* --- HYPER-LIGHTWEIGHT CATEGORY CLICK ANIMATION --- */
+        function playCategoryEffect(btn, filter) {
+            if (!btn || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                return;
+            }
+
+            btn.classList.remove('pill-pop', 'pill-sheen');
+            void btn.offsetWidth;
+            btn.classList.add('pill-pop');
+            if (filter === 'aesthetic upgrade') {
+                btn.classList.add('pill-sheen');
+            }
+
+            const rect = btn.getBoundingClientRect();
+            const layer = document.createElement('div');
+            layer.className = 'pill-fx-layer';
+            layer.style.left = `${rect.left}px`;
+            layer.style.top = `${rect.top}px`;
+            layer.style.width = `${rect.width}px`;
+            layer.style.height = `${rect.height}px`;
+
+            const ring = document.createElement('span');
+            ring.className = 'pill-fx-ring';
+            ring.style.borderColor = filter === 'rental friendly' ? '#7B8F6C' : '#C28E5C';
+            layer.appendChild(ring);
+
+            const effects = {
+                'kitchen utility': [
+                    { html: `<svg viewBox="0 0 16 24" width="11" height="17" fill="none" stroke="#C28E5C" stroke-width="2.2" stroke-linecap="round"><path d="M8 21C4 16 12 11 8 3"/></svg>`, x: 26, y: 0, dx: -5, dy: -26, rot: -8, delay: 0 },
+                    { html: `<svg viewBox="0 0 16 24" width="10" height="16" fill="none" stroke="#7B8F6C" stroke-width="2.2" stroke-linecap="round"><path d="M8 21C12 16 4 11 8 3"/></svg>`, x: 52, y: -2, dx: 2, dy: -30, rot: 6, delay: 65 },
+                    { html: `<svg viewBox="0 0 16 24" width="10" height="15" fill="none" stroke="#C28E5C" stroke-width="2.2" stroke-linecap="round"><path d="M8 21C4 16 12 11 8 3"/></svg>`, x: 76, y: 0, dx: 6, dy: -24, rot: 9, delay: 125 },
+                    { html: `<i class="fas fa-mug-hot" style="color:#C28E5C;font-size:12px;"></i>`, x: 4, y: 18, dx: -18, dy: -16, rot: -14, delay: 25 },
+                    { html: `<i class="fas fa-utensils" style="color:#7B8F6C;font-size:11px;"></i>`, x: 96, y: 20, dx: 18, dy: -15, rot: 14, delay: 85 }
+                ],
+                'aesthetic upgrade': [
+                    { html: `<svg viewBox="0 0 24 24" width="15" height="15" fill="#C28E5C"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>`, x: 10, y: 6, dx: -15, dy: -22, rot: 45, delay: 0 },
+                    { html: `<svg viewBox="0 0 24 24" width="11" height="11" fill="#7B8F6C"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>`, x: 48, y: -4, dx: 2, dy: -25, rot: -35, delay: 75 },
+                    { html: `<svg viewBox="0 0 24 24" width="14" height="14" fill="#C28E5C"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>`, x: 92, y: 10, dx: 16, dy: -20, rot: 50, delay: 35 },
+                    { html: `<svg viewBox="0 0 24 24" width="10" height="10" fill="#C28E5C"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>`, x: 84, y: 94, dx: 13, dy: 14, rot: 30, delay: 105 },
+                    { html: `<svg viewBox="0 0 24 24" width="9" height="9" fill="#7B8F6C"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>`, x: 18, y: 94, dx: -12, dy: 13, rot: -30, delay: 135 }
+                ],
+                'rental friendly': [
+                    { html: `<i class="fas fa-house" style="color:#C28E5C;font-size:11px;"></i>`, x: 14, y: 6, dx: -14, dy: -20, rot: -10, delay: 0 },
+                    { html: `<i class="fas fa-leaf" style="color:#7B8F6C;font-size:12px;"></i>`, x: 88, y: 8, dx: 16, dy: -21, rot: 20, delay: 50 },
+                    { html: `<i class="fas fa-key" style="color:#C28E5C;font-size:10px;"></i>`, x: 52, y: -2, dx: 4, dy: -24, rot: 14, delay: 95 },
+                    { html: `<i class="fas fa-leaf" style="color:#7B8F6C;font-size:9px;"></i>`, x: 14, y: 94, dx: -12, dy: 13, rot: -22, delay: 120 }
+                ],
+                'all': [
+                    { html: `<span style="display:block;width:6px;height:6px;border-radius:50%;background:#C28E5C;"></span>`, x: 14, y: 6, dx: -12, dy: -16, rot: 0, delay: 0 },
+                    { html: `<span style="display:block;width:5px;height:5px;border-radius:50%;background:#7B8F6C;"></span>`, x: 86, y: 6, dx: 12, dy: -16, rot: 0, delay: 40 },
+                    { html: `<span style="display:block;width:5px;height:5px;border-radius:50%;background:#C28E5C;"></span>`, x: 86, y: 94, dx: 12, dy: 13, rot: 0, delay: 75 },
+                    { html: `<span style="display:block;width:6px;height:6px;border-radius:50%;background:#7B8F6C;"></span>`, x: 14, y: 94, dx: -12, dy: 13, rot: 0, delay: 55 }
+                ]
+            };
+
+            const list = effects[filter] || effects['all'];
+            list.forEach(p => {
+                const el = document.createElement('span');
+                el.className = 'pill-fx-particle';
+                el.innerHTML = p.html;
+                el.style.left = `${p.x}%`;
+                el.style.top = `${p.y}%`;
+                el.style.setProperty('--mx', `calc(-50% + ${Math.round(p.dx * 0.45)}px)`);
+                el.style.setProperty('--my', `calc(-50% + ${Math.round(p.dy * 0.45)}px)`);
+                el.style.setProperty('--dx', `calc(-50% + ${p.dx}px)`);
+                el.style.setProperty('--dy', `calc(-50% + ${p.dy}px)`);
+                el.style.setProperty('--mrot', `${Math.round(p.rot * 0.5)}deg`);
+                el.style.setProperty('--rot', `${p.rot}deg`);
+                el.style.animationDelay = `${p.delay}ms`;
+                layer.appendChild(el);
+            });
+
+            document.body.appendChild(layer);
+            setTimeout(() => layer.remove(), 840);
         }
 
         function createCardHTML(p) {
@@ -2263,6 +2426,7 @@
                 builderCatPills.forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
                 builderActiveCategory = pill.getAttribute('data-filter').toLowerCase();
+                playCategoryEffect(pill, builderActiveCategory);
                 renderBuilderPicker();
             });
         });
@@ -2348,6 +2512,7 @@
                 categoryPills.forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
                 activeCategory = pill.getAttribute('data-filter').toLowerCase();
+                playCategoryEffect(pill, activeCategory);
                 renderCatalog();
             });
         });
